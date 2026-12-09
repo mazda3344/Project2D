@@ -61107,9 +61107,21 @@ PrefabInstance:
       propertyPath: m_TagString
       value: Enemy
       objectReference: {fileID: 0}
+    - target: {fileID: 2118833346414723000, guid: 70d7e3a4f4f47383db1d5083a27ad5bd, type: 3}
+      propertyPath: m_SortingOrder
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3183996642816447896, guid: 70d7e3a4f4f47383db1d5083a27ad5bd, type: 3}
       propertyPath: maxHealth
       value: 200
+      objectReference: {fileID: 0}
+    - target: {fileID: 3209047856913802792, guid: 70d7e3a4f4f47383db1d5083a27ad5bd, type: 3}
+      propertyPath: m_Size.y
+      value: 1.6127064
+      objectReference: {fileID: 0}
+    - target: {fileID: 3209047856913802792, guid: 70d7e3a4f4f47383db1d5083a27ad5bd, type: 3}
+      propertyPath: m_Offset.y
+      value: 0.8063532
       objectReference: {fileID: 0}
     - target: {fileID: 4240611742083092415, guid: 70d7e3a4f4f47383db1d5083a27ad5bd, type: 3}
       propertyPath: m_Layer
