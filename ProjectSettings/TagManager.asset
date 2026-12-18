@@ -12,6 +12,11 @@ TagManager:
   - antyctyl
   - Damageable
   - Enemy
+  - NPC
+  - Next1
+  - Next2
+  - Next3
+  - Next4
   layers:
   - Default
   - TransparentFX

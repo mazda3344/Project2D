@@ -778,6 +778,10 @@ GameObject:
   - component: {fileID: 3272107684679943354}
   - component: {fileID: 5864808238192262245}
   - component: {fileID: 6832483510446685247}
+  - component: {fileID: 7972564907121105034}
+  - component: {fileID: 2570401549780193789}
+  - component: {fileID: 523610539579003880}
+  - component: {fileID: 622073622155929785}
   m_Layer: 0
   m_Name: PlayerKnight
   m_TagString: Player
@@ -1065,3 +1069,51 @@ MonoBehaviour:
   fireSpeed: 0
   firePoint1: {fileID: 0}
   firePoint2: {fileID: 0}
+--- !u!114 &7972564907121105034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8701028305318106936}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c10baf0729012b46ab16b2e4959c755, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &2570401549780193789
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8701028305318106936}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44da04ab56246374f94fcaec45de1a4b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &523610539579003880
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8701028305318106936}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27471624571bdaa4287aae80a5dbe33b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &622073622155929785
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8701028305318106936}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e6d99bbb1ef4d74aab5dc93c3a2784b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
