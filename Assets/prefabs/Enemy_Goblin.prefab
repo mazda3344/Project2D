@@ -91,6 +91,7 @@ GameObject:
   - component: {fileID: 5820195110535364652}
   - component: {fileID: 3183996642816447896}
   - component: {fileID: 5064006626890245046}
+  - component: {fileID: 8049380510794535548}
   m_Layer: 9
   m_Name: Enemy_Goblin
   m_TagString: Enemy
@@ -299,8 +300,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7966ed0ec2e44d048fd2cf274f82df57, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  animator: {fileID: 0}
-  spriteRenderer: {fileID: 0}
+  animator: {fileID: 8770103362934289061}
+  spriteRenderer: {fileID: 2118833346414723000}
+--- !u!114 &8049380510794535548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 938480784839231456}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce2d19ab7991d1e4ea7a288483c0ca0b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  coinReward: 10
 --- !u!1 &4240611742083092415
 GameObject:
   m_ObjectHideFlags: 0

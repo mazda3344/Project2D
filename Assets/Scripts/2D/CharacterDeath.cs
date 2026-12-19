@@ -13,34 +13,40 @@ namespace Game.Scripts.PlayerControl
 
         protected void Start() 
         {
-            Debug.Log("CharacterDeath::Start(); -- ");
-            if (health == null) 
-            {
-                health = gameObject.GetComponent<Health2>();
-                Debug.Log("CharacterDeath::Start(); -- health:" + health);
-            }
+            if (Player == null) Player = gameObject;
+            if (health == null) health = GetComponent<Health2>();
+            
             animatorController = GetComponent<AnimatorController>();
-            Debug.Log("CharacterDeath::Start(); -- animatorController:" + animatorController);
-            health.HealthChanged += HealthChanged;
-            Movement = gameObject.GetComponent<PlayerInput>();
-            Shoot = gameObject.GetComponent<Shooter>();
+            Movement = GetComponent<PlayerInput>();
+            Shoot = GetComponent<Shooter>();
+
+            if (health != null)
+            {
+                health.HealthChanged += HealthChanged;
+            }
+        }
+
+        private void OnDestroy()
+        {
+            if (health != null)
+            {
+                health.HealthChanged -= HealthChanged;
+            }
         }
 
         private void HealthChanged(float currentHealth) 
         {
             if (!health.IsAlive) 
             {
-                animatorController.Death();
-                Move();
+                if (animatorController != null) animatorController.Death();
+                DisableControls();
             }
         }
 
-        private void Move()
+        private void DisableControls()
         {
-            Movement.enabled = false;
-            Debug.Log("AntiMove = true");
-            Shoot.enabled = true;
-            Debug.Log("Antishoot = true");
+            if (Movement != null) Movement.enabled = false;
+            if (Shoot != null) Shoot.enabled = false;
         }
     }
 }
