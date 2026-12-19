@@ -10,15 +10,28 @@ namespace Game.Scripts.BattleScripts {
             if (!health) {
                 health = transform.parent.GetComponent<Health2>();
             }
-            health.HealthChanged += HealthChanged;
+            if (health != null) {
+                health.HealthChanged += HealthChanged;
+                HealthChanged(health.CurrentHealth); // Сразу синхронизируем полоску HP
+            }
+        }
+
+        private void OnDestroy() {
+            if (health != null) {
+                health.HealthChanged -= HealthChanged;
+            }
         }
 
         private void HealthChanged(float currentHealth) {
-            SetHealthFillAmount(currentHealth / health.MaxHealth);
+            if (health != null && health.MaxHealth > 0) {
+                SetHealthFillAmount(currentHealth / health.MaxHealth);
+            }
         }
 
         private void SetHealthFillAmount(float fillAmount) {
-            healthImage.fillAmount = fillAmount;
+            if (healthImage != null) {
+                healthImage.fillAmount = fillAmount;
+            }
         }
     }
 }

@@ -1,15 +1,20 @@
+using System.Collections;
 using Game.Scripts.BattleScripts;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace Game.Scripts.PlayerControl 
 {
     public class CharacterDeath : MonoBehaviour 
     {
         [SerializeField] protected Health2 health;
+        [SerializeField] private float restartDelay = 2f;
+
         private AnimatorController animatorController;
         public GameObject Player;
         private PlayerInput Movement;
         private Shooter Shoot;
+        private bool isDead = false;
 
         protected void Start() 
         {
@@ -36,11 +41,26 @@ namespace Game.Scripts.PlayerControl
 
         private void HealthChanged(float currentHealth) 
         {
-            if (!health.IsAlive) 
+            if (!health.IsAlive && !isDead) 
             {
+                isDead = true;
                 if (animatorController != null) animatorController.Death();
                 DisableControls();
+
+                if (CoinManager.instance != null)
+                {
+                    CoinManager.instance.ResetLevelProgress();
+                }
+
+                StartCoroutine(RestartLevelRoutine());
             }
+        }
+
+        private IEnumerator RestartLevelRoutine()
+        {
+            yield return new WaitForSeconds(restartDelay);
+            Time.timeScale = 1f;
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
 
         private void DisableControls()

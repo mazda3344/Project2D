@@ -19,15 +19,4 @@ public class EnemyReward : MonoBehaviour
 
         Destroy(gameObject, 0.5f);
     }
-
-    private void OnDestroy()
-    {
-        if (!isDead && gameObject.scene.isLoaded && gameObject.CompareTag("Enemy"))
-        {
-            if (CoinManager.instance != null)
-            {
-                CoinManager.instance.AddCoins(coinReward);
-            }
-        }
-    }
 }

@@ -88,8 +88,8 @@ GameObject:
   - component: {fileID: 8770103362934289061}
   - component: {fileID: 5094582662559809633}
   - component: {fileID: 3209047856913802792}
+  - component: {fileID: 6149855717358885526}
   - component: {fileID: 5820195110535364652}
-  - component: {fileID: 3183996642816447896}
   - component: {fileID: 5064006626890245046}
   - component: {fileID: 8049380510794535548}
   m_Layer: 9
@@ -260,6 +260,21 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 1.32, y: 2.595913}
   m_EdgeRadius: 0
+--- !u!114 &6149855717358885526
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 938480784839231456}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28bc916d95014978949755760c41baa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  health: {fileID: 0}
+  restartDelay: 2
+  Player: {fileID: 938480784839231456}
 --- !u!114 &5820195110535364652
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -274,20 +289,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   bullet: 0
   damage: 25
---- !u!114 &3183996642816447896
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 938480784839231456}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ab3ec6e7f9b44f9cadebe53d3796cf03, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  maxHealth: 110
-  currentHealth: 0
 --- !u!114 &5064006626890245046
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -431,7 +432,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   healthImage: {fileID: 1675160223952122394}
-  health: {fileID: 3183996642816447896}
+  health: {fileID: 0}
 --- !u!1 &7563464357621918976
 GameObject:
   m_ObjectHideFlags: 0

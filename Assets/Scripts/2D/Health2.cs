@@ -1,43 +1,56 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-namespace Game.Scripts.PlayerControl 
+namespace Game.Scripts.BattleScripts
 {
-    public class Health : MonoBehaviour 
+    public class Health2 : MonoBehaviour
     {
-        
         [Header("Health Settings")]
         [SerializeField] private float maxHealth = 100f;
-        
+
         public float MaxHealth => maxHealth;
         public float CurrentHealth => currentHealth;
         public bool IsAlive => currentHealth > 0;
 
         private float currentHealth;
         public UnityAction<float> HealthChanged;
-        public UnityAction OnDeath; 
+        public UnityAction OnDeath;
 
-        private AnimatorController animator;
-
-        private void Awake()
+        private void Start()
         {
-            animator = GetComponent<AnimatorController>();
-        }
+            if (CompareTag("Player") && CoinManager.instance != null)
+            {
+                maxHealth += CoinManager.instance.bonusMaxHealth;
+            }
 
-        private void Start() 
-        {
             currentHealth = maxHealth;
+            HealthChanged?.Invoke(currentHealth);
         }
 
-        public void TakeDamage(float damage) 
+        public void TakeDamage(float damage)
         {
             if (!IsAlive) return;
             currentHealth = Mathf.Clamp(currentHealth - damage, 0f, maxHealth);
             HealthChanged?.Invoke(currentHealth);
+
             if (currentHealth <= 0)
             {
                 Die();
             }
+        }
+
+        public void Heal(float amount)
+        {
+            if (!IsAlive) return;
+            currentHealth = Mathf.Clamp(currentHealth + amount, 0f, maxHealth);
+            HealthChanged?.Invoke(currentHealth);
+        }
+
+        public void IncreaseMaxHealth(float amount)
+        {
+            maxHealth += amount;
+            currentHealth += amount;
+            HealthChanged?.Invoke(currentHealth);
         }
 
         private void Die()
@@ -50,4 +63,3 @@ namespace Game.Scripts.PlayerControl
         }
     }
 }
-
