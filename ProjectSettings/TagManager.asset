@@ -17,6 +17,7 @@ TagManager:
   - Next2
   - Next3
   - Next4
+  - Next5
   layers:
   - Default
   - TransparentFX
@@ -32,7 +33,7 @@ TagManager:
   - ground
   - box
   - ground1
-  - 
+  - killBall
   - 
   - 
   - 
