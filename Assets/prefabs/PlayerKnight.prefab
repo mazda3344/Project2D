@@ -692,6 +692,9 @@ GameObject:
   - component: {fileID: 523610539579003880}
   - component: {fileID: 622073622155929785}
   - component: {fileID: 8779345881865826307}
+  - component: {fileID: -8030580995796147944}
+  - component: {fileID: 6598794441973595055}
+  - component: {fileID: 6715965000551668083}
   m_Layer: 0
   m_Name: PlayerKnight
   m_TagString: Player
@@ -973,7 +976,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bullet: {fileID: 8696814194317211717, guid: 0cec2c98ea15ee229af650051fae13d4, type: 3}
-  fireSpeed: 20
+  fireSpeed: 10
   leftShootPoint: {fileID: 989165790097979205}
   rightShootPoint: {fileID: 1065109268454662591}
 --- !u!114 &6832483510446685247
@@ -989,7 +992,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bullet: {fileID: 8696814194317211717, guid: 0cec2c98ea15ee229af650051fae13d4, type: 3}
-  fireSpeed: 20
+  fireSpeed: 10
   firePoint1: {fileID: 989165790097979205}
   firePoint2: {fileID: 1065109268454662591}
 --- !u!114 &7972564907121105034
@@ -1050,5 +1053,41 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 74f1c1d588203fe4b86f1be5c1c57307, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &-8030580995796147944
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8701028305318106936}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0742914dcf6266a4d9bcd3d90bc943b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &6598794441973595055
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8701028305318106936}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a6f466e2fcc3e745ac2c4bdbda01ea6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &6715965000551668083
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8701028305318106936}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5410ce34dd329d248acaabb765f834ca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
