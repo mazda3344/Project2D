@@ -6,25 +6,21 @@ public class CoinManager : MonoBehaviour
 {
     public static CoinManager instance;
 
-    [Header("Настройки монет")]
+    [Header("Настройки")]
     public int coins = 0;
     public string coinTextObjectName = "CoinText";
 
-    [Header("Текущие улучшения игрока")]
+    [Header("Улучшения магазина")]
     public float bonusMaxHealth = 0f;
     public float bonusDamage = 0f;
+
+    [Header("Состояние покупок")]
+    public bool potionBought = false;
     public bool maxHealthBought = false;
     public bool damageBought = false;
-    public bool potionBought = false;
-
-    private int levelStartCoins = 0;
-    private float levelStartBonusHealth = 0f;
-    private float levelStartBonusDamage = 0f;
-    private bool levelStartHealthBought = false;
-    private bool levelStartDamageBought = false;
 
     private Text coinText;
-    private int currentSceneIndex = -1;
+    private int levelStartCoins;
 
     void Awake()
     {
@@ -32,10 +28,15 @@ public class CoinManager : MonoBehaviour
         {
             instance = this;
             DontDestroyOnLoad(gameObject);
-
             coins = PlayerPrefs.GetInt("SavedCoins", 0);
-            currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
-            SaveLevelCheckpoint();
+            bonusMaxHealth = PlayerPrefs.GetFloat("BonusHealth", 0f);
+            bonusDamage = PlayerPrefs.GetFloat("BonusDamage", 0f);
+            
+            potionBought = PlayerPrefs.GetInt("PotionBought", 0) == 1;
+            maxHealthBought = PlayerPrefs.GetInt("MaxHealthBought", 0) == 1;
+            damageBought = PlayerPrefs.GetInt("DamageBought", 0) == 1;
+            
+            levelStartCoins = coins;
         }
         else
         {
@@ -61,44 +62,8 @@ public class CoinManager : MonoBehaviour
 
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        if (scene.buildIndex == currentSceneIndex)
-        {
-            ResetLevelProgress();
-        }
-        else
-        {
-            currentSceneIndex = scene.buildIndex;
-            potionBought = false; // На новом уровне зелье снова доступно для покупки
-            SaveLevelCheckpoint();
-        }
-
-        FindCoinText();
-        UpdateUI();
-    }
-
-    private void SaveLevelCheckpoint()
-    {
         levelStartCoins = coins;
-        levelStartBonusHealth = bonusMaxHealth;
-        levelStartBonusDamage = bonusDamage;
-        levelStartHealthBought = maxHealthBought;
-        levelStartDamageBought = damageBought;
-
-        PlayerPrefs.SetInt("SavedCoins", coins);
-        PlayerPrefs.Save();
-    }
-
-    public void ResetLevelProgress()
-    {
-        coins = levelStartCoins;
-        bonusMaxHealth = levelStartBonusHealth;
-        bonusDamage = levelStartBonusDamage;
-        maxHealthBought = levelStartHealthBought;
-        damageBought = levelStartDamageBought;
-        potionBought = false; // При смерти зелье снова доступно
-
-        PlayerPrefs.SetInt("SavedCoins", coins);
-        PlayerPrefs.Save();
+        FindCoinText();
         UpdateUI();
     }
 
@@ -114,8 +79,7 @@ public class CoinManager : MonoBehaviour
     public void AddCoins(int amount)
     {
         coins += amount;
-        PlayerPrefs.SetInt("SavedCoins", coins);
-        PlayerPrefs.Save();
+        SaveProgress();
         UpdateUI();
     }
 
@@ -124,12 +88,31 @@ public class CoinManager : MonoBehaviour
         if (coins >= amount)
         {
             coins -= amount;
-            PlayerPrefs.SetInt("SavedCoins", coins);
-            PlayerPrefs.Save();
+            SaveProgress();
             UpdateUI();
             return true;
         }
         return false;
+    }
+
+    public void ResetLevelProgress()
+    {
+        coins = levelStartCoins;
+        SaveProgress();
+        UpdateUI();
+    }
+
+    public void SaveProgress()
+    {
+        PlayerPrefs.SetInt("SavedCoins", coins);
+        PlayerPrefs.SetFloat("BonusHealth", bonusMaxHealth);
+        PlayerPrefs.SetFloat("BonusDamage", bonusDamage);
+        
+        PlayerPrefs.SetInt("PotionBought", potionBought ? 1 : 0);
+        PlayerPrefs.SetInt("MaxHealthBought", maxHealthBought ? 1 : 0);
+        PlayerPrefs.SetInt("DamageBought", damageBought ? 1 : 0);
+        
+        PlayerPrefs.Save();
     }
 
     void UpdateUI()

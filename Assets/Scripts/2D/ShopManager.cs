@@ -21,7 +21,13 @@ public class ShopManager : MonoBehaviour
 
     private Health2 playerHealth;
 
-    void OnEnable()
+    private void Start()
+    {
+        FindPlayer();
+        UpdateButtonsState();
+    }
+
+    private void OnEnable()
     {
         FindPlayer();
         UpdateButtonsState();
@@ -67,6 +73,8 @@ public class ShopManager : MonoBehaviour
         if (CoinManager.instance.SpendCoins(potionPrice))
         {
             CoinManager.instance.potionBought = true;
+            CoinManager.instance.SaveProgress();
+
             if (playerHealth != null)
             {
                 playerHealth.Heal(healAmount);
@@ -84,6 +92,7 @@ public class ShopManager : MonoBehaviour
         {
             CoinManager.instance.maxHealthBought = true;
             CoinManager.instance.bonusMaxHealth += maxHealthBonus;
+            CoinManager.instance.SaveProgress();
             
             if (playerHealth != null)
             {
@@ -101,6 +110,8 @@ public class ShopManager : MonoBehaviour
         {
             CoinManager.instance.damageBought = true;
             CoinManager.instance.bonusDamage += damageBonus;
+            CoinManager.instance.SaveProgress();
+
             UpdateButtonsState();
         }
     }

@@ -88,10 +88,10 @@ GameObject:
   - component: {fileID: 8770103362934289061}
   - component: {fileID: 5094582662559809633}
   - component: {fileID: 3209047856913802792}
-  - component: {fileID: 6149855717358885526}
   - component: {fileID: 5820195110535364652}
   - component: {fileID: 5064006626890245046}
   - component: {fileID: 8049380510794535548}
+  - component: {fileID: 7870599843918928746}
   m_Layer: 9
   m_Name: Enemy_Goblin
   m_TagString: Enemy
@@ -260,21 +260,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 1.32, y: 2.595913}
   m_EdgeRadius: 0
---- !u!114 &6149855717358885526
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 938480784839231456}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 28bc916d95014978949755760c41baa9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  health: {fileID: 0}
-  restartDelay: 2
-  Player: {fileID: 938480784839231456}
 --- !u!114 &5820195110535364652
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -287,7 +272,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 34e572220cd443ab8b2177adefc9954e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bullet: 0
+  bullet: 1
   damage: 25
 --- !u!114 &5064006626890245046
 MonoBehaviour:
@@ -316,6 +301,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   coinReward: 10
+--- !u!114 &7870599843918928746
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 938480784839231456}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 129e548918816584e91b20c8084e6463, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxHealth: 100
 --- !u!1 &4240611742083092415
 GameObject:
   m_ObjectHideFlags: 0

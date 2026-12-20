@@ -6,17 +6,20 @@ namespace Game.Scripts.PlayerControl
     public class CharacterDeath1 : MonoBehaviour 
     {
         [SerializeField] protected Health2 health;
+        [SerializeField] private float destroyDelay = 0.5f;
+
         private AnimatorController animatorController;
-        public GameObject Player;
         private EnemyReward enemyReward;
+        private Shooter shoot;
+        private bool isDead = false;
 
         protected void Start() 
         {
-            if (Player == null) Player = gameObject;
             if (health == null) health = GetComponent<Health2>();
             
             animatorController = GetComponent<AnimatorController>();
             enemyReward = GetComponent<EnemyReward>();
+            shoot = GetComponent<Shooter>();
 
             if (health != null)
             {
@@ -34,18 +37,31 @@ namespace Game.Scripts.PlayerControl
 
         private void HealthChanged(float currentHealth) 
         {
-            if (!health.IsAlive) 
+            if (!health.IsAlive && !isDead) 
             {
-                if (animatorController != null) animatorController.Death();
-                if (TryGetComponent(out Collider2D col)) col.enabled = false;
+                isDead = true;
 
+                if (animatorController != null) 
+                    animatorController.Death();
+
+                if (shoot != null) 
+                    shoot.enabled = false;
+
+                if (TryGetComponent(out Collider2D col)) 
+                    col.enabled = false;
+
+                if (TryGetComponent(out Rigidbody2D rb))
+                {
+                    rb.velocity = Vector2.zero;
+                    rb.isKinematic = true;
+                }
                 if (enemyReward != null)
                 {
                     enemyReward.Die();
                 }
                 else
                 {
-                    Destroy(Player, 0.5f);
+                    Destroy(gameObject, destroyDelay);
                 }
             }
         }
