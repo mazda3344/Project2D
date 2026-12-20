@@ -7,8 +7,8 @@ public class npcsays : MonoBehaviour
 
 {
     [Header("Настройки UI")]
-    public Text dialogueText;           // Стандартный компонент Text
-    public CanvasGroup textCanvasGroup; // Ссылка на CanvasGroup для плавного затухания
+    public Text dialogueText;
+    public CanvasGroup textCanvasGroup;
 
     [Header("Тексты и тайминги")]
     [TextArea]

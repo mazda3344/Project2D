@@ -15,6 +15,13 @@ namespace Game.Scripts.PlayerControl
 
         protected void Start() 
         {
+            if (CompareTag("Player"))
+            {
+                Debug.LogError("На игроке висит вражеский скрипт CharacterDeath1! Удалите его с игрока и поставьте CharacterDeath.");
+                enabled = false;
+                return;
+            }
+
             if (health == null) health = GetComponent<Health2>();
             
             animatorController = GetComponent<AnimatorController>();
@@ -55,6 +62,7 @@ namespace Game.Scripts.PlayerControl
                     rb.velocity = Vector2.zero;
                     rb.isKinematic = true;
                 }
+
                 if (enemyReward != null)
                 {
                     enemyReward.Die();
