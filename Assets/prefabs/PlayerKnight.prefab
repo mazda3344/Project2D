@@ -695,6 +695,7 @@ GameObject:
   - component: {fileID: -8030580995796147944}
   - component: {fileID: 6598794441973595055}
   - component: {fileID: 6715965000551668083}
+  - component: {fileID: 4365460582330065631}
   m_Layer: 0
   m_Name: PlayerKnight
   m_TagString: Player
@@ -1089,5 +1090,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5410ce34dd329d248acaabb765f834ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &4365460582330065631
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8701028305318106936}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb43ea574fb28af478b2cbfcc349ff1d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 

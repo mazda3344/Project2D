@@ -20,6 +20,10 @@ TagManager:
   - Next5
   - Next6
   - Next7
+  - Next8
+  - Next9
+  - Next10
+  - Next11
   layers:
   - Default
   - TransparentFX
