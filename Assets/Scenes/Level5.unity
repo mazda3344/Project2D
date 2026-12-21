@@ -703511,6 +703511,10 @@ PrefabInstance:
       propertyPath: m_Offset.y
       value: 0.84977704
       objectReference: {fileID: 0}
+    - target: {fileID: 5641148818945909393, guid: 287c060c78188ee4e9fee1dd33e58cfb, type: 3}
+      propertyPath: coinReward
+      value: 25
+      objectReference: {fileID: 0}
     - target: {fileID: 6998920833215926509, guid: 287c060c78188ee4e9fee1dd33e58cfb, type: 3}
       propertyPath: m_Name
       value: Enemy_Goblin (11)
