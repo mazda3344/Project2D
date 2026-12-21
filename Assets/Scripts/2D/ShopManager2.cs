@@ -29,6 +29,7 @@ public class ShopManager2 : MonoBehaviour
 
     private void OnEnable()
     {
+        Time.timeScale = 1f;
         FindPlayer();
         UpdateButtonsState();
     }
@@ -93,7 +94,7 @@ public class ShopManager2 : MonoBehaviour
             CoinManager.instance.maxHealthBought = true;
             CoinManager.instance.bonusMaxHealth += maxHealthBonus;
             CoinManager.instance.SaveProgress();
-            
+
             if (playerHealth != null)
             {
                 playerHealth.IncreaseMaxHealth(maxHealthBonus);
