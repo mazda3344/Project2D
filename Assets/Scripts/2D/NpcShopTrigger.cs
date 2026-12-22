@@ -1,75 +1,85 @@
 using UnityEngine;
+using UnityEngine.UI;
 
-public class NpcShopTrigger : MonoBehaviour
+public class NPCShopTrigger : MonoBehaviour
 {
-    [Header("Элементы интерфейса")]
-    [Tooltip("Текст или панель с надписью 'Нажмите E, чтобы открыть магазин'")]
-    public GameObject promptUI; 
-    
-    [Tooltip("Панель самого меню магазина")]
-    public GameObject shopMenuUI; 
+    [Header("Элементы интерфейса (UI)")]
+    public GameObject promptObject;
+    public Text promptText;
+    public GameObject shopPanel;
+
+    [Header("Настройки")]
+    public string message = "Нажмите E чтобы открыть магазин";
+    public KeyCode interactKey = KeyCode.E;
 
     private bool isPlayerNear = false;
     private bool isShopOpen = false;
 
     void Start()
     {
-        if (promptUI != null) promptUI.SetActive(false);
-        if (shopMenuUI != null) shopMenuUI.SetActive(false);
+        if (promptObject != null) promptObject.SetActive(false);
+        if (shopPanel != null) shopPanel.SetActive(false);
+        if (promptText != null) promptText.text = message;
     }
 
     void Update()
     {
-        if (isPlayerNear && Input.GetKeyDown(KeyCode.E))
+        if (isPlayerNear && Input.GetKeyDown(interactKey))
         {
             ToggleShop();
+        }
+
+        if (isShopOpen && Input.GetKeyDown(KeyCode.Escape))
+        {
+            CloseShop();
         }
     }
 
     public void ToggleShop()
     {
-        isShopOpen = !isShopOpen;
-
-        if (shopMenuUI != null)
-        {
-            shopMenuUI.SetActive(isShopOpen);
-        }
-        if (promptUI != null)
-        {
-            promptUI.SetActive(!isShopOpen && isPlayerNear);
-        }
-        Time.timeScale = isShopOpen ? 0f : 1f;
+        if (isShopOpen)
+            CloseShop();
+        else
+            OpenShop();
     }
+
+    public void OpenShop()
+    {
+        isShopOpen = true;
+        if (shopPanel != null) shopPanel.SetActive(true);
+        if (promptObject != null) promptObject.SetActive(false);
+    }
+
     public void CloseShop()
     {
         isShopOpen = false;
-        if (shopMenuUI != null) shopMenuUI.SetActive(false);
-        if (promptUI != null && isPlayerNear) promptUI.SetActive(true);
-        Time.timeScale = 1f;
+        if (shopPanel != null) shopPanel.SetActive(false);
+
+        if (isPlayerNear && promptObject != null)
+        {
+            promptObject.SetActive(true);
+        }
     }
 
-    private void OnTriggerEnter2D(Collider2D collision)
+    private void OnTriggerEnter2D(Collider2D other)
     {
-        if (collision.CompareTag("Player"))
+        if (other.CompareTag("Player"))
         {
             isPlayerNear = true;
-            if (promptUI != null && !isShopOpen)
+            if (!isShopOpen && promptObject != null)
             {
-                promptUI.SetActive(true);
+                promptObject.SetActive(true);
             }
         }
     }
 
-    private void OnTriggerExit2D(Collider2D collision)
+    private void OnTriggerExit2D(Collider2D other)
     {
-        if (collision.CompareTag("Player"))
+        if (other.CompareTag("Player"))
         {
             isPlayerNear = false;
-            
-            if (promptUI != null)
-            {
-                promptUI.SetActive(false);
-            }
+            if (promptObject != null) promptObject.SetActive(false);
+
             if (isShopOpen)
             {
                 CloseShop();

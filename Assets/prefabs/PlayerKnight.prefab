@@ -678,6 +678,7 @@ GameObject:
   - component: {fileID: 7553445580988998765}
   - component: {fileID: 1672053207498945857}
   - component: {fileID: 8642752893542703080}
+  - component: {fileID: 8528775596054056230}
   - component: {fileID: 1191801136115872636}
   - component: {fileID: 6870056686575842549}
   - component: {fileID: 570646844480800730}
@@ -797,6 +798,18 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &8528775596054056230
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8701028305318106936}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53e8b3699b96b6f4b9c1808e32c3cafb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &1191801136115872636
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -964,6 +977,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   health: {fileID: 2457189110237683595}
   restartDelay: 2
+  deathImage: {fileID: 0}
   Player: {fileID: 8701028305318106936}
 --- !u!114 &5864808238192262245
 MonoBehaviour:

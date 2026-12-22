@@ -2,6 +2,7 @@ using System.Collections;
 using Game.Scripts.BattleScripts;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 namespace Game.Scripts.PlayerControl 
 {
@@ -9,6 +10,9 @@ namespace Game.Scripts.PlayerControl
     {
         [SerializeField] protected Health2 health;
         [SerializeField] private float restartDelay = 2f;
+
+        [Header("UI при смерти")]
+        [SerializeField] private Image deathImage;
 
         private AnimatorController animatorController;
         public GameObject Player;
@@ -18,12 +22,19 @@ namespace Game.Scripts.PlayerControl
 
         protected void Start() 
         {
+            Time.timeScale = 1f;
+
             if (Player == null) Player = gameObject;
             if (health == null) health = GetComponent<Health2>();
             
             animatorController = GetComponent<AnimatorController>();
             Movement = GetComponent<PlayerInput>();
             Shoot = GetComponent<Shooter>();
+
+            if (deathImage != null)
+            {
+                deathImage.gameObject.SetActive(false);
+            }
 
             if (health != null)
             {
@@ -47,10 +58,17 @@ namespace Game.Scripts.PlayerControl
                 if (animatorController != null) animatorController.Death();
                 DisableControls();
 
+                if (deathImage != null)
+                {
+                    deathImage.gameObject.SetActive(true);
+                }
+
                 if (CoinManager.instance != null)
                 {
                     CoinManager.instance.ResetLevelProgress();
                 }
+
+                Time.timeScale = 0f;
 
                 StartCoroutine(RestartLevelRoutine());
             }
@@ -58,7 +76,7 @@ namespace Game.Scripts.PlayerControl
 
         private IEnumerator RestartLevelRoutine()
         {
-            yield return new WaitForSeconds(restartDelay);
+            yield return new WaitForSecondsRealtime(restartDelay);
             Time.timeScale = 1f;
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }

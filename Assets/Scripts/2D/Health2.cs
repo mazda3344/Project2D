@@ -16,7 +16,7 @@ namespace Game.Scripts.BattleScripts
         public UnityAction<float> HealthChanged;
         public UnityAction OnDeath;
 
-        private void Start()
+        private void Awake()
         {
             if (CompareTag("Player") && CoinManager.instance != null)
             {
@@ -24,6 +24,10 @@ namespace Game.Scripts.BattleScripts
             }
 
             currentHealth = maxHealth;
+        }
+
+        private void Start()
+        {
             HealthChanged?.Invoke(currentHealth);
         }
 
@@ -49,7 +53,7 @@ namespace Game.Scripts.BattleScripts
         public void IncreaseMaxHealth(float amount)
         {
             maxHealth += amount;
-            currentHealth += amount;
+            currentHealth = Mathf.Clamp(currentHealth + amount, 0f, maxHealth);
             HealthChanged?.Invoke(currentHealth);
         }
 

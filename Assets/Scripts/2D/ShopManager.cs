@@ -1,15 +1,16 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 using Game.Scripts.BattleScripts;
 
 public class ShopManager : MonoBehaviour
 {
-    [Header("Цены товаров (враг = 10 монет)")]
+    [Header("Цены товаров")]
     public int potionPrice = 20;
     public int healthUpgradePrice = 40;
     public int damageUpgradePrice = 50;
 
-    [Header("Бонусы")]
+    [Header("Бонусы за одну покупку (стакаются)")]
     public float healAmount = 50f;
     public float maxHealthBonus = 20f;
     public float damageBonus = 10f;
@@ -19,7 +20,21 @@ public class ShopManager : MonoBehaviour
     public Button healthUpgradeButton;
     public Button damageUpgradeButton;
 
+    private int potionBoughtScene = -1;
+    private int healthBoughtScene = -1;
+    private int damageBoughtScene = -1;
+
     private Health2 playerHealth;
+
+    private void Awake()
+    {
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    private void OnDestroy()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
 
     private void Start()
     {
@@ -30,6 +45,13 @@ public class ShopManager : MonoBehaviour
     private void OnEnable()
     {
         Time.timeScale = 1f;
+        FindPlayer();
+        UpdateButtonsState();
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        playerHealth = null;
         FindPlayer();
         UpdateButtonsState();
     }
@@ -48,22 +70,24 @@ public class ShopManager : MonoBehaviour
 
     public void UpdateButtonsState()
     {
-        if (CoinManager.instance == null) return;
+        int currentScene = SceneManager.GetActiveScene().buildIndex;
 
         if (potionButton != null)
-            potionButton.interactable = !CoinManager.instance.potionBought;
+            potionButton.interactable = (potionBoughtScene != currentScene);
 
         if (healthUpgradeButton != null)
-            healthUpgradeButton.interactable = !CoinManager.instance.maxHealthBought;
+            healthUpgradeButton.interactable = (healthBoughtScene != currentScene);
 
         if (damageUpgradeButton != null)
-            damageUpgradeButton.interactable = !CoinManager.instance.damageBought;
+            damageUpgradeButton.interactable = (damageBoughtScene != currentScene);
     }
 
     public void BuyPotion()
     {
         FindPlayer();
-        if (CoinManager.instance == null || CoinManager.instance.potionBought) return;
+        int currentScene = SceneManager.GetActiveScene().buildIndex;
+
+        if (CoinManager.instance == null || potionBoughtScene == currentScene) return;
 
         if (playerHealth != null && playerHealth.CurrentHealth >= playerHealth.MaxHealth)
         {
@@ -73,8 +97,7 @@ public class ShopManager : MonoBehaviour
 
         if (CoinManager.instance.SpendCoins(potionPrice))
         {
-            CoinManager.instance.potionBought = true;
-            CoinManager.instance.SaveProgress();
+            potionBoughtScene = currentScene;
 
             if (playerHealth != null)
             {
@@ -87,11 +110,14 @@ public class ShopManager : MonoBehaviour
     public void BuyHealthUpgrade()
     {
         FindPlayer();
-        if (CoinManager.instance == null || CoinManager.instance.maxHealthBought) return;
+        int currentScene = SceneManager.GetActiveScene().buildIndex;
+
+        if (CoinManager.instance == null || healthBoughtScene == currentScene) return;
 
         if (CoinManager.instance.SpendCoins(healthUpgradePrice))
         {
-            CoinManager.instance.maxHealthBought = true;
+            healthBoughtScene = currentScene;
+
             CoinManager.instance.bonusMaxHealth += maxHealthBonus;
             CoinManager.instance.SaveProgress();
 
@@ -105,11 +131,14 @@ public class ShopManager : MonoBehaviour
 
     public void BuyDamageUpgrade()
     {
-        if (CoinManager.instance == null || CoinManager.instance.damageBought) return;
+        int currentScene = SceneManager.GetActiveScene().buildIndex;
+
+        if (CoinManager.instance == null || damageBoughtScene == currentScene) return;
 
         if (CoinManager.instance.SpendCoins(damageUpgradePrice))
         {
-            CoinManager.instance.damageBought = true;
+            damageBoughtScene = currentScene;
+
             CoinManager.instance.bonusDamage += damageBonus;
             CoinManager.instance.SaveProgress();
 
