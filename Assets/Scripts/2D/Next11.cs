@@ -9,7 +9,7 @@ public class Next11 : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Next11"))
         {
-            SceneManager.LoadScene(11);
+            SceneManager.LoadScene(12);
         }
     }
 }
